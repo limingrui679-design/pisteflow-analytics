@@ -3,11 +3,12 @@
 import json
 from math import isclose
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def stage_mix(card: dict) -> dict:
+def stage_mix(card: dict[str, Any]) -> dict[str, Any]:
     test = card["test"]
     stages = test["by_stage"]
     total = sum(row["bouts"] for row in stages.values())
