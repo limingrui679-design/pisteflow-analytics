@@ -17,7 +17,7 @@ In its three-weapon Elo replay, PisteFlow updates ratings after each competition
 [Case guide](docs/CASE_STUDIES.md) · [Data atlas](docs/DATA_ATLAS.md) ·
 [Reproducibility](docs/REPRODUCIBILITY.md) · [Contributing](CONTRIBUTING.md)
 
-![PisteFlow Evidence Studio overview](docs/assets/evidence-layers.svg)
+**How much does the event format matter?** Elo log loss was 0.529 in pool bouts and 0.512 in direct elimination. The interactive replay recomputes pooled log loss and Brier score under different stage weights. The observed mix reproduces the chronological holdout. [Change the bout mix](https://limingrui679-design.github.io/pisteflow-analytics/) · [Reproduce the arithmetic](scripts/stage_mix.py)
 
 A top-16 crossing replay ranks the candidates visible on each archive date. Across 12,535 eligible category-series observations and 645 review slots, 3,508 later ranks were unobserved. An exact comparison puts the risk queue’s gain over simple rank proximity between −23.15 and +22.57 expected crossings. [Inspect the replay](docs/REPRODUCIBILITY.md#who-may-cross-a-ranking-boundary-by-the-next-recorded-snapshot).
 

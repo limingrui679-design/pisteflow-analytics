@@ -1,0 +1,35 @@
+{
+  "stages": {
+    "direct_elimination": {
+      "bouts": 3560,
+      "elo": {
+        "accuracy": 0.7536516853932584,
+        "brier_score": 0.16962164677789152,
+        "log_loss": 0.5123569964828529,
+        "roc_auc": 0.8352543641787163
+      },
+      "uninformative_baseline": {
+        "accuracy": 0.49803370786516854,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599454,
+        "roc_auc": 0.5
+      }
+    },
+    "pool": {
+      "bouts": 12805,
+      "elo": {
+        "accuracy": 0.7358063256540414,
+        "brier_score": 0.17705812345151375,
+        "log_loss": 0.5292568381973848,
+        "roc_auc": 0.8128908822998444
+      },
+      "uninformative_baseline": {
+        "accuracy": 0.4970714564623194,
+        "brier_score": 0.25,
+        "log_loss": 0.6931471805599451,
+        "roc_auc": 0.5
+      }
+    }
+  },
+  "test_bouts": 16365
+}

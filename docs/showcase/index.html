@@ -12,6 +12,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
+    <script src="stage-mix.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#case-list">Skip to evidence cases</a>
@@ -40,32 +41,28 @@
     <main>
       <section class="hero shell" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <div class="catalog-line">
-            <span class="pulse" aria-hidden="true"></span>
-            Evidence catalog 0.2.0
-            <span class="catalog-separator" aria-hidden="true">/</span>
-            public aggregate evidence
-          </div>
-          <h1 id="hero-title">Fencing evidence,<br /><em>under pressure.</em></h1>
-          <p class="lede">
-            Fifteen analyses across competition, motion, behavior, health, governance, and access.
-            Every case keeps its unit, baseline, validation design, evidence path, and claim boundary
-            in the same frame.
-          </p>
+          <div class="catalog-line">Evidence catalog 0.2.0</div>
+          <h1 id="hero-title">How well do past bouts predict the next?</h1>
+          <p class="lede">Ratings were set before each competition day. Across 16,365 later bouts, compare their predictions with an even-odds forecast, then change the mix of pool and elimination bouts.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#cases">
               Open the evidence desk <span aria-hidden="true">↓</span>
             </a>
             <a class="button button-quiet" href="cases.json">Download catalog <span aria-hidden="true">↗</span></a>
           </div>
-          <ul class="hero-proof" aria-label="Evidence commitments">
-            <li>No hidden uplift</li>
-            <li>No silent leakage</li>
-            <li>No impact theatre</li>
-          </ul>
         </div>
 
-        <aside class="signal-panel" aria-labelledby="signal-title">
+        <aside class="stage-replay" aria-labelledby="replay-title"><h2 id="replay-title">Change the bout mix</h2>
+<label for="elo-metric">Prediction error · lower is better</label><select id="elo-metric"><option value="log_loss">Log loss</option><option value="brier_score">Brier score</option></select>
+<div class="loss-row"><span>Pre-day Elo <strong id="elo-result">0.526</strong></span><i id="elo-bar"></i></div>
+<div class="loss-row ref"><span>Even odds <strong id="ref-result">0.693</strong></span><i id="ref-bar"></i></div>
+<label for="pool-share">Share of pool bouts <b id="pool-label">78.2%</b></label><input id="pool-share" type="range" min="0" max="100" step="0.1">
+<p id="mix-note" aria-live="polite">Observed mix: 12,805 pool and 3,560 elimination bouts.</p>
+<button id="restore-mix">Restore observed mix</button>
+</aside>
+      </section>
+
+      <details class="catalog-details shell"><summary>Inspect the case catalog by evidence type</summary>        <aside class="signal-panel" aria-labelledby="signal-title">
           <div class="panel-heading">
             <div>
               <span class="panel-kicker">Catalog signal</span>
@@ -93,9 +90,7 @@
             <div id="capability-bars" class="capability-bars" aria-label="Loading capability coverage"></div>
           </div>
           <p class="signal-note">Coverage labels describe the catalog. They are not quality scores.</p>
-        </aside>
-      </section>
-
+        </aside></details>
       <section class="metric-rail" aria-label="Catalog summary">
         <dl class="shell metrics">
           <div><dt id="case-count">15</dt><dd>cases</dd></div>

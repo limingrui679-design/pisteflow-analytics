@@ -1341,3 +1341,5 @@ footer :focus-visible { outline-color: var(--acid); }
   0%, 100% { box-shadow: 0 0 0 4px rgb(223 255 79 / 12%); }
   50% { box-shadow: 0 0 0 8px rgb(223 255 79 / 4%); }
 }
+
+.stage-replay{background:#182227;color:#f8f9ee;border-radius:20px;padding:clamp(20px,3vw,40px);box-shadow:0 20px 50px #132d291b;min-width:0}.stage-replay h2{font-size:clamp(25px,3vw,39px);line-height:1.1;margin:6px 0 15px}.stage-replay p{font-size:14px;line-height:1.5;color:#d9dfd2}.stage-replay select,.stage-replay button{border:1px solid #768981;border-radius:6px;padding:5px 9px;background:#253431;color:#f4f7e8}.stage-replay label{display:block;font-size:14px;margin:14px 0 7px}.stage-replay input{width:100%;accent-color:#dfff4f}.loss-row{margin:12px 0}.loss-row span{display:flex;justify-content:space-between;gap:12px;font-size:15px}.loss-row i{display:block;background:#dfff4f;height:10px;margin-top:5px}.loss-row.ref i{background:#a3b5c4}.catalog-details{margin:10px auto 24px}.catalog-details summary{padding:10px 0;cursor:pointer}.catalog-details .signal-panel{max-width:650px}.stage-replay :focus-visible{outline:3px solid white;outline-offset:2px}
