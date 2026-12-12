@@ -6,6 +6,7 @@ import json
 from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -16,7 +17,7 @@ from pisteflow.sources.fencingstatsnz import EXPECTED_SHA256, prepare
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def score(raw):
+def score(raw: Path) -> dict[str, Any]:
     if hashlib.sha256(raw.read_bytes()).hexdigest() != EXPECTED_SHA256:
         raise ValueError("Unexpected NZ ledger")
     with TemporaryDirectory() as tmp:
@@ -26,15 +27,15 @@ def score(raw):
     card = json.loads((ROOT / "reports/model-cards/competition-elo.json").read_text())
     k = card["selected_k_factor"]
     preds, _ = replay(bouts, k_factor=k, split_streams=False)
-    wins = Counter()
-    losses = Counter()
+    wins: Counter[tuple[str, str, str]] = Counter()
+    losses: Counter[tuple[str, str, str]] = Counter()
     leaders = []
     for day, group in bouts.groupby("date", sort=True):
         for row in group.itertuples(index=False):
-            a = (row.weapon, row.gender, row.fencer_a_id)
-            b = (row.weapon, row.gender, row.fencer_b_id)
+            a = (str(row.weapon), str(row.gender), str(row.fencer_a_id))
+            b = (str(row.weapon), str(row.gender), str(row.fencer_b_id))
             winner, loser = (a, b) if row.winner_side == "a" else (b, a)
-            if day >= TEST_START:
+            if cast(pd.Timestamp, day) >= TEST_START:
                 # Symmetric Beta(2,2) smoothing. Fixed before computing the replay.
                 odds_w = (wins[winner] + 2) / (losses[winner] + 2)
                 odds_l = (wins[loser] + 2) / (losses[loser] + 2)
@@ -46,8 +47,8 @@ def score(raw):
                     )
                 )
         for row in group.itertuples(index=False):
-            a = (row.weapon, row.gender, row.fencer_a_id)
-            b = (row.weapon, row.gender, row.fencer_b_id)
+            a = (str(row.weapon), str(row.gender), str(row.fencer_a_id))
+            b = (str(row.weapon), str(row.gender), str(row.fencer_b_id))
             winner, loser = (a, b) if row.winner_side == "a" else (b, a)
             wins[winner] += 1
             losses[loser] += 1
@@ -60,12 +61,11 @@ def score(raw):
         paired.target_left_win == 1, paired.probability_left_win, 1 - paired.probability_left_win
     )
     rows = []
-    for label, mask in [
-        ("All bouts", paired.index == paired.index),
-        ("Both seen before", paired.both_seen),
-        ("At least one new", ~paired.both_seen),
+    for label, x in [
+        ("All bouts", paired),
+        ("Both seen before", paired[paired.both_seen]),
+        ("At least one new", paired[~paired.both_seen]),
     ]:
-        x = paired.loc[mask]
         rates = {m: float(-np.log(x[m]).mean()) for m in ["elo_p", "win_rate_p"]}
         rates["even"] = float(np.log(2))
         days = (
