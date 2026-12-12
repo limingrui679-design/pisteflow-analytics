@@ -217,8 +217,9 @@ h1 {
   margin: 0;
   font-size: clamp(4rem, 7.5vw, 7.4rem);
   font-weight: 740;
-  letter-spacing: -0.075em;
-  line-height: 0.88;
+  letter-spacing: -0.046em;
+  word-spacing: 0.025em;
+  line-height: 0.99;
 }
 
 h1 em {
@@ -1232,7 +1233,7 @@ footer :focus-visible { outline-color: var(--acid); }
   .catalog-line { margin-bottom: 1.5rem; }
   .catalog-separator,
   .catalog-separator + * { display: none; }
-  h1 { font-size: clamp(3.5rem, 17vw, 5.2rem); }
+  h1 { font-size: clamp(2.8rem, 13.8vw, 4.8rem); }
   .lede { font-size: 0.96rem; }
   .hero-actions { display: grid; }
   .button { width: 100%; }

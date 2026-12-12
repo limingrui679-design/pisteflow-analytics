@@ -290,7 +290,9 @@ function updateUrl(filters) {
   });
   if (selectedCaseId) params.set("case", selectedCaseId);
   const query = params.toString();
-  window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+  const location = new URL(window.location.href);
+  location.search = query;
+  window.history.replaceState(null, "", location);
 }
 
 function render() {
