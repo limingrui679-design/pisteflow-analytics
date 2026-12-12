@@ -1,0 +1,102 @@
+.case-replay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: clamp(1.1rem, 3vw, 2.3rem);
+  border-block: 1px solid currentColor;
+  scroll-margin-top: 1rem;
+  text-align: left;
+}
+.case-replay h2 {
+  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  margin: 0.4rem 0 1rem;
+  letter-spacing: -0.03em;
+}
+.case-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+.case-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.case-controls label {
+  display: grid;
+  gap: 0.18rem;
+  font-size: 0.8rem;
+}
+.case-controls select {
+  font: inherit;
+  max-width: 100%;
+  padding: 0.32rem 0.5rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+}
+.case-controls option {
+  background: white;
+  color: #152b2a;
+}
+.case-reading {
+  align-self: center;
+  min-width: 0;
+}
+.case-unit,
+.case-method,
+.case-links {
+  font-size: 0.83rem;
+}
+.case-method {
+  line-height: 1.5;
+}
+.case-bars {
+  margin: 1rem 0;
+}
+.case-row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1.1fr) minmax(3rem, 1.4fr) minmax(
+      4.4rem,
+      auto
+    );
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.4rem 0;
+  font-size: 0.87rem;
+}
+.case-row b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.case-track {
+  display: block;
+  height: 0.48rem;
+  background: currentColor;
+  opacity: 0.7;
+}
+.case-result {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.study-jump {
+  display: inline-block;
+  font-size: 0.85rem;
+  margin: 0.25rem 0;
+}
+@media (max-width: 720px) {
+  .case-replay {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .case-row {
+    grid-template-columns: minmax(5.4rem, 1.1fr) minmax(1.4rem, 1fr) auto;
+  }
+}

@@ -8,6 +8,10 @@ How much can earlier competition results tell us about the next bout? PisteFlow 
 
 On 16,365 held-out bouts, pre-day Elo reached log loss 0.526, compared with 0.693 for even odds. The measured losses differed between pool bouts (0.529) and direct elimination (0.512). The explorer recomputes log loss and Brier score under different stage proportions. [Model card](reports/model-cards/competition-elo.json)
 
+## How does the rating compare with a fencer’s win record?
+
+With K = 32 fixed from the US study, pre-day Elo scored **0.543 log loss** on 4,706 New Zealand bouts across 19 dates. A smoothed win-record baseline scored 0.571 and even odds scored 0.693. The paired improvement over win records was 0.028, with a date-block bootstrap interval of 0.020–0.038. Split the results by pre-day experience to see the different sizes of the advantage. [Inspect the New Zealand transfer](https://limingrui679-design.github.io/pisteflow-analytics/#follow-up) · [Reproduction and assumptions](docs/ELO_TRANSFER.md)
+
 ## Reproduce
 
 ```bash

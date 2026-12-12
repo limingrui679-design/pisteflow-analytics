@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
     <script src="stage-mix.js" defer></script>
-  </head>
+  <link rel="stylesheet" href="follow-up.css"><script defer src="follow-up.js"></script></head>
   <body>
     <a class="skip-link" href="#case-list">Skip to evidence cases</a>
 
@@ -27,7 +27,7 @@
           <span>PisteFlow</span>
           <span class="brand-product">Evidence Studio</span>
         </a>
-        <div class="nav-links">
+        <div class="nav-links"><a href="#follow-up">Chronological transfer</a>
           <a href="https://github.com/limingrui679-design/pisteflow-analytics/blob/main/docs/CASE_STUDIES.md">
             Case guide
           </a>
@@ -91,6 +91,11 @@
           </div>
           <p class="signal-note">Coverage labels describe the catalog. They are not quality scores.</p>
         </aside></details>
+      <section id="follow-up" class="case-replay" aria-labelledby="follow-up-title">
+        <div class="case-story"><p class="case-label">Chronological transfer</p><h2 id="follow-up-title">Does an opponent-adjusted rating travel?</h2><p>Apply the US-selected Elo update to earlier New Zealand results, then predict bouts in 2026. Compare it with each fencer’s smoothed win record and even odds.</p>
+          <div class="case-controls"><label>Experience<select data-control="experience"><option>All bouts</option><option>Both seen before</option><option>At least one new</option></select></label></div><p class="case-links"><a href="elo-transfer.json">Download grouped scores</a> · <a href="https://github.com/limingrui679-design/pisteflow-analytics/blob/main/scripts/elo_transfer.py">Inspect the comparison</a></p></div>
+        <div class="case-reading" aria-live="polite"><strong class="case-unit">Loading comparison…</strong><div class="case-bars"></div><p class="case-result"></p><p class="case-method"></p></div>
+      </section>
       <section class="metric-rail" aria-label="Catalog summary">
         <dl class="shell metrics">
           <div><dt id="case-count">15</dt><dd>cases</dd></div>

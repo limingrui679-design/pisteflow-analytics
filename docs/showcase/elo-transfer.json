@@ -1,0 +1,47 @@
+{
+  "frozen_k": 32.0,
+  "rows": [
+    {
+      "group": "All bouts",
+      "bouts": 4706,
+      "dates": 19,
+      "loss": {
+        "elo_p": 0.54294863,
+        "win_rate_p": 0.57134982,
+        "even": 0.69314718
+      },
+      "elo_gain_interval": [
+        0.01988464,
+        0.03768634
+      ]
+    },
+    {
+      "group": "Both seen before",
+      "bouts": 3588,
+      "dates": 19,
+      "loss": {
+        "elo_p": 0.51519441,
+        "win_rate_p": 0.52954169,
+        "even": 0.69314718
+      },
+      "elo_gain_interval": [
+        0.00562068,
+        0.02453685
+      ]
+    },
+    {
+      "group": "At least one new",
+      "bouts": 1118,
+      "dates": 18,
+      "loss": {
+        "elo_p": 0.63202033,
+        "win_rate_p": 0.70552474,
+        "even": 0.69314718
+      },
+      "elo_gain_interval": [
+        0.05207973,
+        0.09793246
+      ]
+    }
+  ]
+}

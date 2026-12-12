@@ -39,6 +39,11 @@ jobs:
         run: pisteflow showcase audit --evidence-root .
       - name: Verify evidence hashes and generated showcase surfaces
         run: python scripts/sync_showcase.py --check
+      - name: Verify the pre-day New Zealand comparison from the published ledger
+        if: matrix.python-version == '3.12'
+        run: |
+          curl --fail --location --retry 3 --max-time 180 https://raw.githubusercontent.com/nolanpetersonnz/FencingStatsNZ/3f944038a171533836fb2034194308920f338993/ingest/bouts.csv -o "$RUNNER_TEMP/nz-bouts.csv"
+          python scripts/elo_transfer.py "$RUNNER_TEMP/nz-bouts.csv"
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size
