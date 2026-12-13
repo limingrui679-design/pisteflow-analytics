@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 382" role="img" aria-labelledby="title desc">
+<title id="title">Prediction loss on later dates · All bouts</title><desc id="desc">Log loss · lower is better. Elo 0.5429, Record 0.5713, Half mix 0.5515, Date mix 0.5498, Even odds 0.6931</desc>
+<rect width="100%" height="100%" rx="14" fill="#f5f7f4"/><g font-family="Arial, sans-serif" fill="#172f3a">
+<text x="28" y="43" font-size="26" font-weight="bold">Prediction loss on later dates</text><text x="28" y="78" font-size="20">All bouts · Log loss · lower is better</text>
+<text x="28" y="129" font-size="20">Elo</text><rect x="261" y="111" width="488" height="20" fill="#dde5e3"/><rect x="261.00" y="111" width="375.55" height="20" fill="#344f99"/><path d="M261.00 106v30" stroke="#263f49"/><text x="865" y="129" text-anchor="end" font-size="21" font-weight="bold">0.5429</text>
+<text x="28" y="179" font-size="20">Record</text><rect x="261" y="161" width="488" height="20" fill="#dde5e3"/><rect x="261.00" y="161" width="395.19" height="20" fill="#344f99"/><path d="M261.00 156v30" stroke="#263f49"/><text x="865" y="179" text-anchor="end" font-size="21" font-weight="bold">0.5713</text>
+<text x="28" y="229" font-size="20">Half mix</text><rect x="261" y="211" width="488" height="20" fill="#dde5e3"/><rect x="261.00" y="211" width="381.47" height="20" fill="#344f99"/><path d="M261.00 206v30" stroke="#263f49"/><text x="865" y="229" text-anchor="end" font-size="21" font-weight="bold">0.5515</text>
+<text x="28" y="279" font-size="20">Date mix</text><rect x="261" y="261" width="488" height="20" fill="#dde5e3"/><rect x="261.00" y="261" width="380.30" height="20" fill="#344f99"/><path d="M261.00 256v30" stroke="#263f49"/><text x="865" y="279" text-anchor="end" font-size="21" font-weight="bold">0.5498</text>
+<text x="28" y="329" font-size="20">Even odds</text><rect x="261" y="311" width="488" height="20" fill="#dde5e3"/><rect x="261.00" y="311" width="479.44" height="20" fill="#344f99"/><path d="M261.00 306v30" stroke="#263f49"/><text x="865" y="329" text-anchor="end" font-size="21" font-weight="bold">0.6931</text>
+</g></svg>

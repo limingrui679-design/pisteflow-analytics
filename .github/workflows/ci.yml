@@ -44,6 +44,8 @@ jobs:
         run: |
           curl --fail --location --retry 3 --max-time 180 https://raw.githubusercontent.com/nolanpetersonnz/FencingStatsNZ/3f944038a171533836fb2034194308920f338993/ingest/bouts.csv -o "$RUNNER_TEMP/nz-bouts.csv"
           python scripts/elo_transfer.py "$RUNNER_TEMP/nz-bouts.csv"
+          python validation/replay.py "$RUNNER_TEMP/nz-bouts.csv" --check
+          cmp validation/results.json docs/showcase/stress.json
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size
