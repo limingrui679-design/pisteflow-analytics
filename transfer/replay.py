@@ -4,7 +4,7 @@ import csv
 import hashlib
 import json
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from math import exp
 from pathlib import Path
@@ -47,6 +47,36 @@ def panel(source, digest, k, division):
     split = date(2019, 1, 1)
     days = [(d >= split, contests[d]) for d in dates]
     scored = rebuild(days, k)
+    # Match each refit to exactly the test matches untouched by the removal.
+    # This separates propagation through ratings from merely changing the test mix.
+    volume = Counter(p[2] for held, batch in days if not held for pair in batch for p in pair)
+    selected = sorted(volume, key=lambda s: (-volume[s], s))[:40]
+    pairs = [(a[2], b[2]) for held, batch in days if held for a, b in batch]
+    assert len(pairs) == len(scored) and len(selected) == 40
+    sensitivity = []
+    for removed in selected:
+        refit = rebuild(days, k, removed)
+        matched = [rr for ids, rr in zip(pairs, scored, strict=True) if removed not in ids]
+        assert len(refit) == len(matched)
+        original = result(matched)
+        new = result(refit)
+        sensitivity.append(
+            (
+                len(matched),
+                new[0] - new[3],
+                original[0] - original[3],
+                (new[0] - new[3]) - (original[0] - original[3]),
+            )
+        )
+    effects = {
+        "refits": len(sensitivity),
+        "blend_wins": sum(r[1] > 0 for r in sensitivity),
+        "retained": [min(v[0] for v in sensitivity), max(v[0] for v in sensitivity)],
+    }
+    for j, field in enumerate(("refitted_gain", "matched_gain", "propagation"), 1):
+        values = [r[j] for r in sensitivity]
+        effects[field] = [round(v, 8) for v in (min(values), mean(values), max(values))]
+
     check = rebuild([(s, b[::-1]) for s, b in days], k)
     assert max(abs(x - y) for x, y in zip(result(scored), result(check), strict=True)) < 1e-10
 
@@ -85,6 +115,7 @@ def panel(source, digest, k, division):
         deltas.append(sum(n * (v[0] - v[3]) for n, v in draw) / sum(n for n, _ in draw))
     return {
         "division": division,
+        "deletion": effects,
         "raw": len(unique),
         "tied": tied,
         "train": len(unique) - tied - idx,

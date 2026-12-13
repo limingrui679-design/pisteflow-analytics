@@ -18,6 +18,8 @@ Resampling four consecutive dates at a time gives ranges that include zero for t
 
 Install PisteFlow with the analysis dependencies. Save [men’s data](https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_mens_foil/all_mens_foil_bout_data_May_12_2021.csv) as `men.csv` and [women’s data](https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_womens_foil/all_womens_foil_bout_data_May_13_2021.csv) as `women.csv`. Both SHA-256 digests are verified. The report retains aggregate scores only. Returning means both individuals had at least one previous date of competition, even if they never met each other.
 
+Select the 40 most active entrants in each division using pre-2019 appearances, with ID as tie-breaker. Remove each entrant separately from all dates, then rebuild both rating histories and the blend. Compare against original predictions restricted to the identical surviving test matches. Propagation is the change in blend advantage after holding the test set fixed. Elo has lower mean log loss in all 80 refits.
+
 Run from the repository root.
 
 ```sh
@@ -169,3 +171,23 @@ python transfer/replay.py men.csv women.csv --check
 | Half mix | 0.54050 | 0.18140 |
 | Delayed blend | 0.53770 | 0.18032 |
 | Coin flip | 0.69315 | 0.25000 |
+
+### Men · deletion
+
+18,475–18,610 retained results. Blend wins 0 of 40 refits. Positive gaps favour the blend. The chart shows the maximum absolute gap in each row.
+
+| Comparison | Min × 10⁴ | Mean × 10⁴ | Max × 10⁴ |
+|---|---:|---:|---:|
+| Refit | -5.6170 | -4.1665 | -2.8814 |
+| Matched | -5.5668 | -4.1646 | -2.5883 |
+| Propagation | -0.6337 | -0.0019 | 0.6330 |
+
+### Women · deletion
+
+14,631–14,737 retained results. Blend wins 0 of 40 refits. Positive gaps favour the blend. The chart shows the maximum absolute gap in each row.
+
+| Comparison | Min × 10⁴ | Mean × 10⁴ | Max × 10⁴ |
+|---|---:|---:|---:|
+| Refit | -12.0774 | -10.9765 | -10.0228 |
+| Matched | -12.4610 | -10.9837 | -9.7653 |
+| Propagation | -1.0686 | 0.0071 | 0.6648 |
