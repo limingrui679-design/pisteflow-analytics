@@ -12,6 +12,10 @@ On 16,365 held-out bouts, pre-day Elo reached log loss 0.526, compared with 0.69
 
 Elo scored 0.543 log loss across 4,706 later results, against 0.571 for the win-record model. Its advantage survived all 40 participant deletions, including a complete refit of both histories each time. [Methods and results](validation/README.md)
 
+**[Test international results ↗](https://limingrui679-design.github.io/pisteflow-analytics/transfer.html)** · 2 international divisions · 33,359 held-out results
+
+Elo has the lowest average log loss in both international divisions. The gap to the delayed blend is under 0.0011 in each. A different scoring rule changes the men’s ordering. [Methods and results](transfer/README.md)
+
 ## How does the rating compare with a fencer’s win record?
 
 With K = 32 fixed from the US study, pre-day Elo scored **0.543 log loss** on 4,706 New Zealand bouts across 19 dates. A smoothed win-record baseline scored 0.571 and even odds scored 0.693. The paired improvement over win records was 0.028, with a date-block bootstrap interval of 0.020–0.038. Split the results by pre-day experience to see the different sizes of the advantage. [Inspect the New Zealand transfer](https://limingrui679-design.github.io/pisteflow-analytics/#follow-up) · [Reproduction and assumptions](docs/ELO_TRANSFER.md)

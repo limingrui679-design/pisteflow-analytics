@@ -46,6 +46,10 @@ jobs:
           python scripts/elo_transfer.py "$RUNNER_TEMP/nz-bouts.csv"
           python validation/replay.py "$RUNNER_TEMP/nz-bouts.csv" --check
           cmp validation/results.json docs/showcase/stress.json
+          curl -fsSL --retry 3 --max-time 180 'https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_mens_foil/all_mens_foil_bout_data_May_12_2021.csv' -o "$RUNNER_TEMP/men.csv"
+          curl -fsSL --retry 3 --max-time 180 'https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_womens_foil/all_womens_foil_bout_data_May_13_2021.csv' -o "$RUNNER_TEMP/women.csv"
+          python transfer/replay.py "$RUNNER_TEMP/men.csv" "$RUNNER_TEMP/women.csv" --check
+          cmp transfer/results.json docs/showcase/transfer.json
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size
