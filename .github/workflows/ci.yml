@@ -39,6 +39,8 @@ jobs:
         run: pisteflow showcase audit --evidence-root .
       - name: Verify evidence hashes and generated showcase surfaces
         run: python scripts/sync_showcase.py --check
+      - name: Verify opponent history, routing selection and paired uncertainty
+        run: python -m unittest transfer.test_routing
       - name: Verify the pre-day New Zealand comparison from the published ledger
         if: matrix.python-version == '3.12'
         run: |
@@ -50,6 +52,7 @@ jobs:
           curl -fsSL --retry 3 --max-time 180 'https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_womens_foil/all_womens_foil_bout_data_May_13_2021.csv' -o "$RUNNER_TEMP/women.csv"
           python transfer/replay.py "$RUNNER_TEMP/men.csv" "$RUNNER_TEMP/women.csv" --check
           cmp transfer/results.json docs/showcase/transfer.json
+          python transfer/routing.py "$RUNNER_TEMP/men.csv" "$RUNNER_TEMP/women.csv" "$RUNNER_TEMP/nz-bouts.csv" --check
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size

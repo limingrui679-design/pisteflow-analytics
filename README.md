@@ -14,7 +14,11 @@ Elo scored 0.543 log loss across 4,706 later results, against 0.571 for the win-
 
 **[Test international results ↗](https://limingrui679-design.github.io/pisteflow-analytics/transfer.html)** · 2 international divisions · 33,359 held-out results
 
-Elo has the lowest average log loss in both international divisions. The gap to the delayed blend is under 0.0011 in each. A different scoring rule changes the men’s ordering. [Methods and results](transfer/README.md)
+Elo led the five original methods on log loss in both international divisions. The gap to the delayed blend was under 0.0011 in each. A different scoring rule changes the men’s ordering. [Methods and results](transfer/README.md)
+
+**[Compare first meetings with rematches ↗](https://limingrui679-design.github.io/pisteflow-analytics/transfer.html#routing)** · 38,091 earlier bouts to select a rule, 38,065 later bouts to evaluate it
+
+Use Elo when either fencer has no earlier result in the archive. Otherwise use the delayed blend. This rule reduced log loss by 0.00289 in men's international foil and 0.00188 in women's. In New Zealand it improved rematch forecasts but lost more on first meetings. [Selection, uncertainty and independent replay](transfer/ROUTING.md)
 
 ## How does the rating compare with a fencer’s win record?
 

@@ -2,7 +2,9 @@
 
 2 international divisions · 33,359 held-out results
 
-Elo has the lowest average log loss in both international divisions. The gap to the delayed blend is under 0.0011 in each. A different scoring rule changes the men’s ordering.
+Elo led the five original methods on average log loss in both international divisions. The gap to the delayed blend was under 0.0011 in each. A different scoring rule changes the men’s ordering.
+
+**[Follow-up on first meetings and rematches](ROUTING.md)** · A rule selected on earlier competition dates lowered loss in both international divisions. Its advantage disappeared in the New Zealand replay. The five-method comparison below remains available in full.
 
 ![Predicting results before the day starts, Mean log loss](comparison.svg)
 
@@ -14,7 +16,7 @@ Resampling four consecutive dates at a time gives ranges that include zero for t
 
 1. Use the original US-selected K of 32. Start ratings afresh in each division and warm up through 2018. Reject duplicate match keys and remove 1,606 tied scorelines whose winner field is ambiguous.
 2. Predict all 2019–21 results before updating any ratings that day. The delayed blend weights Elo and smoothed odds using earlier daily losses. Reversing rows within a day must leave mean loss unchanged.
-3. Compare all matches, returning pairs, debut exposure and individual years. Resample circular four-date blocks 3,000 times with scores held fixed. The central 95% range describes date composition.
+3. Compare all matches, matches where both fencers have prior results, debut exposure and individual years. Resample circular four-date blocks 3,000 times with scores held fixed. The central 95% range describes date composition.
 
 Install PisteFlow with the analysis dependencies. Save [men’s data](https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_mens_foil/all_mens_foil_bout_data_May_12_2021.csv) as `men.csv` and [women’s data](https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output/all_womens_foil/all_womens_foil_bout_data_May_13_2021.csv) as `women.csv`. Both SHA-256 digests are verified. The report retains aggregate scores only. Returning means both individuals had at least one previous date of competition, even if they never met each other.
 
