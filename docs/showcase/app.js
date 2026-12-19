@@ -140,8 +140,8 @@ function caseRow(item) {
   button.type = "button";
   button.className = "case-row";
   button.dataset.caseId = item.id;
+  button.setAttribute("aria-controls", "detail-panel");
   button.setAttribute("aria-pressed", String(item.id === selectedCaseId));
-  button.setAttribute("aria-label", `Inspect case ${index}: ${item.title}, ${statusLabels[item.result_status]}`);
 
   appendText(button, "span", String(index).padStart(2, "0"), "case-number");
   const copy = document.createElement("span");
@@ -190,7 +190,15 @@ function renderDetail(item) {
   topline.append(statusBadge(item.result_status));
   inner.append(topline);
 
-  appendText(inner, "h3", item.title);
+  const title = appendText(inner, "h3", item.title);
+  title.tabIndex = -1;
+  const back = appendText(inner, "button", "Back to selected case", "case-return");
+  back.type = "button";
+  back.addEventListener("click", () => {
+    const selected = elements.caseList.querySelector('[aria-pressed="true"]');
+    selected?.focus({ preventScroll: true });
+    selected?.scrollIntoView({ block: "center" });
+  });
   appendText(inner, "p", item.summary, "detail-summary");
 
   const tags = document.createElement("div");
@@ -348,11 +356,16 @@ elements.caseList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-case-id]");
   if (!button) return;
   selectedCaseId = button.dataset.caseId;
-  render();
+  elements.caseList.querySelectorAll("[data-case-id]").forEach((row) => {
+    row.setAttribute("aria-pressed", String(row === button));
+  });
+  renderDetail(catalog.cases.find((item) => item.id === selectedCaseId));
+  updateUrl(currentFilters());
 
   if (window.matchMedia("(max-width: 900px)").matches) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.requestAnimationFrame(() => {
+      elements.detailPanel.querySelector("h3")?.focus({ preventScroll: true });
       elements.detailPanel.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
   }

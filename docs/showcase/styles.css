@@ -4,7 +4,7 @@
   --paper: #f7f5ee;
   --paper-2: #e9e7de;
   --white: #fffef8;
-  --muted: #686a62;
+  --muted: #5d6057;
   --muted-dark: #a9aaa2;
   --line: #cdcec5;
   --line-dark: #363832;
@@ -598,7 +598,7 @@ h1 em {
 }
 
 .contract-steps span {
-  color: #979990;
+  color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.67rem;
 }
@@ -807,13 +807,27 @@ h1 em {
 
 .case-row:hover { background: #eeece4; }
 
+.case-return {
+  display: none;
+  padding: 9px 0;
+  color: var(--acid);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .case-return { display: inline-block; }
+}
 .case-row[aria-pressed="true"] { background: var(--acid); }
 
 .case-row[aria-pressed="true"]::before { opacity: 1; }
 
 .case-number {
   padding-top: 0.13rem;
-  color: #8d8f86;
+  color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.66rem;
   font-variant-numeric: tabular-nums;
