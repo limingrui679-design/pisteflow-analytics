@@ -29,6 +29,7 @@ jobs:
           cache: pip
       - name: Install package and test dependencies
         run: python -m pip install --upgrade pip && python -m pip install -e '.[dev,video,collectors,ffd]'
+      - run: node host-transfer.test.cjs
       - name: Lint
         run: ruff check .
       - name: Type check
@@ -40,7 +41,7 @@ jobs:
       - name: Verify evidence hashes and generated showcase surfaces
         run: python scripts/sync_showcase.py --check
       - name: Verify opponent history, routing selection and paired uncertainty
-        run: python -m unittest transfer.test_routing
+        run: python -m unittest transfer.test_routing transfer.test_hosts
       - name: Verify the pre-day New Zealand comparison from the published ledger
         if: matrix.python-version == '3.12'
         run: |
@@ -53,6 +54,14 @@ jobs:
           python transfer/replay.py "$RUNNER_TEMP/men.csv" "$RUNNER_TEMP/women.csv" --check
           cmp transfer/results.json docs/showcase/transfer.json
           python transfer/routing.py "$RUNNER_TEMP/men.csv" "$RUNNER_TEMP/women.csv" "$RUNNER_TEMP/nz-bouts.csv" --check
+      - name: Rebuild all host exclusions and independently check the event ledger
+        if: matrix.python-version == '3.12'
+        run: |
+          base=https://raw.githubusercontent.com/amichaelsen/fie-fencing-dataset/4b0511eba35eafd85c9be48ededaa1ff1bd546eb/final_output
+          curl -fsSL --retry 3 --max-time 180 "$base/all_mens_foil/all_mens_foil_tournament_data_May_12_2021.csv" -o "$RUNNER_TEMP/men-events.csv"
+          curl -fsSL --retry 3 --max-time 180 "$base/all_womens_foil/all_womens_foil_tournament_data_May_13_2021.csv" -o "$RUNNER_TEMP/women-events.csv"
+          python transfer/hosts.py "$RUNNER_TEMP" --check
+          python transfer/check_hosts.py "$RUNNER_TEMP"
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size

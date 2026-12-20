@@ -4,6 +4,8 @@ How much can earlier competition results tell us about the next bout? PisteFlow 
 
 [**Change the bout mix and replay the scores**](https://limingrui679-design.github.io/pisteflow-analytics/) · [Browse 15 cases](docs/CASE_STUDIES.md) · [Project guide](PROJECT_GUIDE.md)
 
+**[What happens in a host country with no local history?](transfer/HOSTS.md)** Across 117 international tournaments in 32 host countries, the forecast combining Elo and win records beat tuned Elo by 0.00186 log loss per bout. Giving each host country equal weight put Elo ahead by 0.00007. Keeping results from other countries up to date helped in 30 of the 32 countries, a more consistent gain than changing models.
+
 ![Held-out Elo and even-odds log losses by competition stage](docs/showcase/stage-loss.png)
 
 On 16,365 held-out bouts, pre-day Elo reached log loss 0.526, compared with 0.693 for even odds. The measured losses differed between pool bouts (0.529) and direct elimination (0.512). The explorer recomputes log loss and Brier score under different stage proportions. [Model card](reports/model-cards/competition-elo.json)

@@ -7,6 +7,7 @@
 <body style="--ink:#344f99;--zero:0.000000%">
 <header><strong>PisteFlow Analytics</strong><a href="./">← Overview</a></header>
 <main><div class="hero"><div><p class="kicker">2 international divisions · 33,359 held-out results</p><h1>Does a rating advantage travel?</h1></div><p>Among the five original methods, Elo had the lowest average log loss in both international divisions. The gap to the delayed blend is under 0.0011 in each. A different scoring rule changes the men’s ordering. <a href="#routing">See what changes with opponent history ↓</a></p></div>
+<nav class="links" aria-label="New comparison"><a href="#host-transfer">Does the result depend on who gets a vote? ↓</a></nav>
 <section class="card" aria-labelledby="comparison"><div class="meta"><h2 id="comparison">Predicting results before the day starts</h2>
 <label for="view">Compare<select id="view"><option value="v1">Men · All</option><option value="v2">Men · Both seen</option><option value="v3">Men · At least one new</option><option value="v4">Men · 2019</option><option value="v5">Men · 2020</option><option value="v6">Men · 2021</option><option value="v7">Women · All</option><option value="v8">Women · Both seen</option><option value="v9">Women · At least one new</option><option value="v10">Women · 2019</option><option value="v11">Women · 2020</option><option value="v12">Women · 2021</option><option value="v13">Men · deletion</option><option value="v14">Women · deletion</option></select></label></div>
 <span id="status" role="status" style="position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden"></span>
@@ -54,6 +55,24 @@
 <div class="split"><figure><figcaption>Maximum magnitude × 10,000</figcaption><div class="line"><span>Refit</span><span aria-hidden="true" class="track"><i class="pos" style="left:0.000000%;width:96.921595%"></i></span><b>12.0774</b></div><div class="line"><span>Matched</span><span aria-hidden="true" class="track"><i class="pos" style="left:0.000000%;width:100.000000%"></i></span><b>12.4610</b></div><div class="line"><span>Propagation</span><span aria-hidden="true" class="track"><i class="pos" style="left:0.000000%;width:8.575556%"></i></span><b>1.0686</b></div></figure>
 <table><caption>Women · deletion · Paired results</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Min × 10⁴</th><th scope="col">Mean × 10⁴</th><th scope="col">Max × 10⁴</th></tr></thead><tbody><tr><th scope="row">Refit</th><td data-name="Min × 10⁴">-12.0774</td><td data-name="Mean × 10⁴">-10.9765</td><td data-name="Max × 10⁴">-10.0228</td></tr><tr><th scope="row">Matched</th><td data-name="Min × 10⁴">-12.4610</td><td data-name="Mean × 10⁴">-10.9837</td><td data-name="Max × 10⁴">-9.7653</td></tr><tr><th scope="row">Propagation</th><td data-name="Min × 10⁴">-1.0686</td><td data-name="Mean × 10⁴">0.0071</td><td data-name="Max × 10⁴">0.6648</td></tr></tbody></table></div></article>
 <aside><b>Interpretation</b>Resampling four consecutive dates at a time gives ranges that include zero for the blend’s advantage over Elo. The histories start in 2014. Competitors can recur across dates.</aside></section>
+<section class="card" id="host-transfer" aria-labelledby="host-transfer-title" style="margin:24px 0;scroll-margin-top:18px">
+  <div class="meta">
+    <h2 id="host-transfer-title">Does the result depend on who gets a vote?</h2>
+    <label hidden id="host-transfer-picker">Test set <select id="host-transfer-choice"><option value="all" selected>Both divisions</option><option value="men">Men</option><option value="women">Women</option><option value="outside_usa">Exclude US events</option></select></label>
+  </div>
+  <p class="hint">Exclude the host country from rating history and model selection. The routing rule can switch between Elo alone and Elo blended with past win rates. Compare it with tuned Elo at three levels of aggregation.</p>
+  <div hidden id="host-transfer-results">
+    <table>
+      <caption>A positive difference favours routing. The same held-out predictions enter all three rows.</caption>
+      <thead><tr><th scope="col">Equal weight per</th><th scope="col">Units</th><th scope="col">Elo loss − routing loss</th><th scope="col">Lower log loss</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="host-transfer-summary" role="status" style="margin:16px 0 0;font-weight:600"></p>
+  </div>
+  <p class="hint">Each host is excluded in turn. Changing how we average predictions gives a smaller event or host the same influence as a larger one. Small differences can change sign.</p>
+  <a href="https://github.com/limingrui679-design/pisteflow-analytics/blob/main/transfer/HOSTS.md">Read the method and reproduce the results ↗</a>
+</section>
+<script defer src="host-transfer.js"></script>
 <nav class="links" aria-label="Evidence"><a href="transfer.json" download="piste-results.json">Download results ↓</a>
 <a href="https://github.com/limingrui679-design/pisteflow-analytics/tree/main/transfer">Reproduce this study ↗</a><a href="https://github.com/amichaelsen/fie-fencing-dataset/tree/4b0511eba35eafd85c9be48ededaa1ff1bd546eb">Competition archive ↗</a><a href="stress.html">Previous study →</a></nav>
 <section id="routing" class="card" aria-labelledby="route-title">
