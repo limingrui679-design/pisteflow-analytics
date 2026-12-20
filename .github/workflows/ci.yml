@@ -29,6 +29,7 @@ jobs:
           cache: pip
       - name: Install package and test dependencies
         run: python -m pip install --upgrade pip && python -m pip install -e '.[dev,video,collectors,ffd]'
+      - run: node seasons-page.test.cjs
       - run: node host-transfer.test.cjs
       - name: Lint
         run: ruff check .
@@ -62,6 +63,11 @@ jobs:
           curl -fsSL --retry 3 --max-time 180 "$base/all_womens_foil/all_womens_foil_tournament_data_May_13_2021.csv" -o "$RUNNER_TEMP/women-events.csv"
           python transfer/hosts.py "$RUNNER_TEMP" --check
           python transfer/check_hosts.py "$RUNNER_TEMP"
+          curl -fsSL --retry 3 --max-time 180 "$base/all_mens_foil/all_mens_foil_fencer_rankings_data_May_12_2021.csv" -o "$RUNNER_TEMP/mens-rank.csv"
+          curl -fsSL --retry 3 --max-time 180 "$base/all_womens_foil/all_womens_foil_fencer_rankings_data_May_13_2021.csv" -o "$RUNNER_TEMP/womens-rank.csv"
+          python -m unittest transfer.test_season_points
+          python -m transfer.season_points "$RUNNER_TEMP" --check
+          python -m transfer.check_season_points "$RUNNER_TEMP"
       - name: Build distributions
         run: python -m build
       - name: Audit distribution contents and size

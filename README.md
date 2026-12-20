@@ -4,6 +4,8 @@ How much can earlier competition results tell us about the next bout? PisteFlow 
 
 [**Change the bout mix and replay the scores**](https://limingrui679-design.github.io/pisteflow-analytics/) · [Browse 15 cases](docs/CASE_STUDIES.md) · [Project guide](PROJECT_GUIDE.md)
 
+**[Do last season’s points improve Elo?](https://limingrui679-design.github.io/pisteflow-analytics/seasons.html)** Adding older ranking data improved average log loss over 33,359 bouts. The result changed direction with equal weight per host country. [Rebuild the six-file comparison](transfer/SEASONS.md).
+
 **[What happens in a host country with no local history?](transfer/HOSTS.md)** Across 117 international tournaments in 32 host countries, the forecast combining Elo and win records beat tuned Elo by 0.00186 log loss per bout. Giving each host country equal weight put Elo ahead by 0.00007. Keeping results from other countries up to date helped in 30 of the 32 countries, a more consistent gain than changing models.
 
 ![Held-out Elo and even-odds log losses by competition stage](docs/showcase/stage-loss.png)
